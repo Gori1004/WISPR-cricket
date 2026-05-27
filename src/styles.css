@@ -1,0 +1,71 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Oswald", "Inter", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-wood: var(--wood);
+  --color-wood-dark: var(--wood-dark);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--gold);
+  --color-primary-foreground: var(--background);
+}
+
+:root {
+  --background: #0a0604;
+  --foreground: #f5ede0;
+  --gold: #d4a437;
+  --gold-soft: #e8c373;
+  --wood: #2a1810;
+  --wood-dark: #150c08;
+  --border: rgba(212, 164, 55, 0.25);
+  --card: #15100b;
+  --muted: #1f1812;
+  --muted-foreground: #b8a98f;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: 0.01em; }
+}
+
+@layer utilities {
+  .text-gold { color: var(--gold); }
+  .bg-gold { background-color: var(--gold); }
+  .border-gold { border-color: var(--gold); }
+  .font-serif { font-family: var(--font-serif); }
+  .font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.005em; }
+  .display-headline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+  .tracking-widest-2 { letter-spacing: 0.25em; }
+  .gold-divider {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    color: var(--gold);
+  }
+  .gold-divider::before, .gold-divider::after {
+    content: ""; height: 1px; width: 2.5rem; background: var(--gold); opacity: 0.6;
+  }
+}
